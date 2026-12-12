@@ -1,4 +1,4 @@
-@extends('layout.admin')
+﻿@extends('layout.admin')
 
 @section('title', 'Data Area')
 @section('subtitle', 'Area tempat duduk yang tersedia di Oh Sure! Coffee & Eatery')

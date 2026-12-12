@@ -23,7 +23,35 @@
             </div>
             <div></div>
             <div class="navbar-actions">
-                <span class="navbar-profile-name">Halo, Admin</span>
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" id="profile-dropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle"></i>
+                        <span class="navbar-profile-name">{{ Auth::user()->name }}</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profile-dropdown">
+                        <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li>
+                        <li>
+                            <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                <i class="bi bi-person me-2"></i> Profil Saya
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="{{ route('user.beranda') }}">
+                                <i class="bi bi-house me-2"></i> Lihat Website
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <a class="dropdown-item text-danger" href="{{ route('logout') }}"
+                                   onclick="event.preventDefault(); this.closest('form').submit();">
+                                    <i class="bi bi-box-arrow-right me-2"></i> Logout
+                                </a>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </header>
 

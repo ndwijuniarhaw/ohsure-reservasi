@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role', // 1. Tambahan kolom role
     ];
 
     /**
@@ -44,5 +45,11 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // 2. Tambahan helper untuk mengecek apakah user adalah admin
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 }
